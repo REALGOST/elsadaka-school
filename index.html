@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="appTitle">مدرسة الصداقة المصرية الأذربيجانية الرسمية للغات | Elsadaka School</title>
+  <meta name="description" content="El-Sadaka Egyptian-Azerbaijani Official Language School - Obour City, Qalyubia, Egypt" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body>
+
+  <div id="networkToast" class="network-toast hidden" role="status" aria-live="polite"></div>
+  <div id="appToast" class="app-toast hidden" role="alert" aria-live="assertive"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🏫</div>
+        <div class="brand-text">
+          <h1 data-i18n="schoolName">مدرسة الصداقة المصرية الأذربيجانية</h1>
+          <p data-i18n="schoolLocation">مدينة العبور، محافظة القليوبية، مصر</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangAr" class="lang-btn active" data-lang="ar">العربية</button>
+          <button type="button" id="btnLangEn" class="lang-btn" data-lang="en">English</button>
+        </div>
+
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle Dark Mode" title="Dark / Light Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <button type="button" id="avatarMenuBtn" class="avatar-btn hidden" aria-label="Account Settings">
+          <img id="headerAvatarImg" src="" alt="Avatar" class="hidden" />
+          <span id="headerAvatarFallback">👤</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="loginScreen" class="container main-section">
+    <div class="landing-grid">
+      <section class="card hero-card">
+        <span class="badge" data-i18n="officialBadge">منصة تعليمية وتواصل رسمية</span>
+        <h2 data-i18n="welcomeTitle">مرحباً بكم في منصة مدرسة الصداقة</h2>
+        <p data-i18n="welcomeDesc">
+          بوابة تعليمية وتفاعلية متكاملة لمدرسة الصداقة المصرية الأذربيجانية الرسمية للغات بمدينة العبور - محافظة القليوبية. توفر المنصة متابعة التقييمات، جداول الفصول، الفصول الافتراضية، والمراسلة الفورية بين الطلاب والمعلمين والإدارة.
+        </p>
+
+        <div class="feature-pills">
+          <span class="pill" data-i18n="feat1">📊 تقييمات ومتابعة فورية</span>
+          <span class="pill" data-i18n="feat2">📅 جداول ومجموعات الفصول</span>
+          <span class="pill" data-i18n="feat3">🎥 اجتماعات ومكالمات مرئية</span>
+          <span class="pill" data-i18n="feat4">🔔 إشعارات فورية Web Push</span>
+        </div>
+
+        <div class="public-tabs-wrap">
+          <div class="sub-tabs" role="tablist">
+            <button type="button" class="sub-tab active" data-pubtab="pubAbout" data-i18n="tabAbout">من نحن</button>
+            <button type="button" class="sub-tab" data-pubtab="pubPrivacy" data-i18n="tabPrivacy">سياسة الخصوصية</button>
+            <button type="button" class="sub-tab" data-pubtab="pubTerms" data-i18n="tabTerms">شروط الاستخدام والإعلانات</button>
+            <button type="button" class="sub-tab" data-pubtab="pubContact" data-i18n="tabContact">تواصل معنا</button>
+          </div>
+
+          <div id="pubAbout" class="pub-panel active">
+            <p data-i18n="aboutContent">
+              مدرسة الصداقة المصرية الأذربيجانية الرسمية للغات بمدينة العبور (محافظة القليوبية، مصر) تسعى لتقديم تعليم لغوي وتكنولوجي متميز يجمع بين الأصالة والحداثة، ويعزز التواصل الفعال بين البيت والمدرسة.
+            </p>
+          </div>
+          <div id="pubPrivacy" class="pub-panel hidden">
+            <p data-i18n="privacyContent">
+              نلتزم بحماية بيانات الطلاب والمعلمين. تُستخدم البيانات المسجلة (الاسم، البريد الإلكتروني، والصف الدراسي) حصرياً للأغراض التعليمية والتواصل المدرسي الداخلي ولا يتم بيعها لأي طرف ثالث.
+            </p>
+          </div>
+          <div id="pubTerms" class="pub-panel hidden">
+            <p data-i18n="termsContent">
+              يلتزم جميع المستخدمين بآداب الحوار التربوي. قد تتضمن المنصة مساحات إعلانية أو رعاة متوافقة مع السياسات التعليمية دون أي تحفيز قسري على النقر. مخالفة القواعد تعرض الحساب للإيقاف.
+            </p>
+          </div>
+          <div id="pubContact" class="pub-panel hidden">
+            <p>
+              <strong data-i18n="contactLabel">البريد الرسمي للمدرسة:</strong>
+              <a href="mailto:elsadaka.school.obour@gmail.com">elsadaka.school.obour@gmail.com</a>
+            </p>
+            <p data-i18n="locationFull">العنوان: مدينة العبور، محافظة القليوبية، جمهورية مصر العربية.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card auth-card">
+        <h2 data-i18n="authHeading">تسجيل الدخول / إنشاء حساب</h2>
+        <div id="authStatusBanner" class="status-banner hidden"></div>
+
+        <form id="authForm" novalidate>
+          <div class="form-group">
+            <label for="authEmail" data-i18n="emailLabel">البريد الإلكتروني</label>
+            <input type="email" id="authEmail" required data-i18n-placeholder="emailPlaceholder" placeholder="name@example.com" autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="authPassword" data-i18n="passwordLabel">كلمة المرور</label>
+            <div class="password-wrapper">
+              <input type="password" id="authPassword" data-i18n-placeholder="passwordPlaceholder" placeholder="••••••••" autocomplete="current-password" />
+              <button type="button" id="togglePwdBtn" class="pwd-toggle" aria-label="Toggle Password Visibility">👁️</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="authRole" data-i18n="roleSelectLabel">الصفة (للحسابات الجديدة)</label>
+            <select id="authRole">
+              <option value="student" data-i18n="roleStudent">طالب (Student)</option>
+              <option value="teacher" data-i18n="roleTeacher">معلم (Teacher)</option>
+            </select>
+          </div>
+
+          <div class="auth-btn-group">
+            <button type="submit" id="btnSignIn" class="btn btn-primary" data-i18n="btnSignIn">تسجيل الدخول</button>
+            <button type="button" id="btnSignUp" class="btn btn-outline" data-i18n="btnSignUp">حساب جديد</button>
+          </div>
+        </form>
+
+        <div class="divider"><span data-i18n="orContinueWith">أو المتابعة عبر</span></div>
+
+        <div class="auth-alt-actions">
+          <button type="button" id="btnEmailLink" class="btn btn-secondary" data-i18n="btnEmailLink">✉️ رابط دخول عبر البريد (Email Link)</button>
+          <button type="button" id="btnGoogleSignIn" class="btn btn-google" data-i18n="btnGoogle">🌐 الدخول بحساب Google</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section id="bannedScreen" class="container main-section hidden">
+    <div class="card banned-card">
+      <div class="banned-icon">🚫</div>
+      <h2 data-i18n="bannedTitle">تم إيقاف هذا الحساب</h2>
+      <p data-i18n="bannedDesc">
+        عذراً، تم تعليق صلاحية وصول حسابك إلى منصة مدرسة الصداقة لمخالفة شروط الاستخدام أو بقرار إداري. للاستفسار يرجى مراسلة الإدارة:
+        <a href="mailto:elsadaka.school.obour@gmail.com">elsadaka.school.obour@gmail.com</a>
+      </p>
+      <button type="button" id="bannedSignOutBtn" class="btn btn-danger" data-i18n="btnSignOut">تسجيل الخروج</button>
+    </div>
+  </section>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="accountDrawer" class="account-drawer hidden" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <h3 id="drawerTitle" data-i18n="accountSettings">إعدادات الحساب</h3>
+      <button type="button" id="closeDrawerBtn" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="profile-summary">
+        <div class="profile-avatar-large">
+          <img id="drawerAvatarImg" src="" alt="Profile" class="hidden" />
+          <span id="drawerAvatarFallback">👤</span>
+        </div>
+        <p id="drawerUserEmail" class="muted-text"></p>
+        <span id="drawerUserRoleBadge" class="badge"></span>
+      </div>
+
+      <div id="drawerStatus" class="status-banner hidden"></div>
+
+      <div class="form-group">
+        <label for="drawerDisplayName" data-i18n="displayNameLabel">الاسم المعروض</label>
+        <input type="text" id="drawerDisplayName" data-i18n-placeholder="displayNamePlaceholder" placeholder="اكتب اسمك الثلاثي" />
+      </div>
+
+      <div class="form-group">
+        <label for="drawerAvatarInput" data-i18n="profilePhotoLabel">صورة الملف الشخصي (تُضغط تلقائياً)</label>
+        <input type="file" id="drawerAvatarInput" accept="image/*" />
+      </div>
+
+      <button type="button" id="btnSaveProfile" class="btn btn-primary full-width" data-i18n="btnSaveProfile">حفظ الملف الشخصي</button>
+
+      <hr class="sep" />
+
+      <div class="form-group">
+        <label for="drawerNewPassword" data-i18n="newPasswordLabel">تغيير كلمة المرور</label>
+        <input type="password" id="drawerNewPassword" data-i18n-placeholder="newPasswordPlaceholder" placeholder="كلمة مرور جديدة (6 أحرف فأكثر)" />
+      </div>
+      <button type="button" id="btnChangePassword" class="btn btn-outline full-width" data-i18n="btnUpdatePassword">تحديث كلمة المرور</button>
+
+      <hr class="sep" />
+
+      <button type="button" id="btnEnablePush" class="btn btn-secondary full-width" data-i18n="btnEnablePush">🔔 تفعيل إشعارات المتصفح</button>
+      <button type="button" id="btnLogoutDrawer" class="btn btn-danger full-width mt-2" data-i18n="btnSignOut">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <div id="mainAppContent" class="hidden">
+    <nav id="mainNav" class="main-nav" aria-label="Main Navigation">
+      <div class="container nav-scroll">
+        <button type="button" class="nav-tab active" data-tab="tabHome" data-i18n="navHome">🏠 الرئيسية والتقييم</button>
+        <button type="button" class="nav-tab" data-tab="tabClassGroups" data-i18n="navClasses">📚 الفصول والجداول</button>
+        <button type="button" class="nav-tab" data-tab="tabZoomMeeting" data-i18n="navZoom">🎥 اجتماعات الفيديو</button>
+        <button type="button" class="nav-tab" data-tab="tabPrivateChat" data-i18n="navPrivateChat">💬 محادثة خاصة</button>
+        <button type="button" class="nav-tab" data-tab="tabCalls" data-i18n="navCalls">📞 المكالمات</button>
+        <button type="button" class="nav-tab" data-tab="tabAds" data-i18n="navAds">🤝 الرعاة والإعلانات</button>
+        <button type="button" class="nav-tab" data-tab="tabPoliciesLogged" data-i18n="navPolicies">🛡️ السياسات والتواصل</button>
+        <button type="button" id="navBtnAiAdmin" class="nav-tab hidden" data-tab="tabAiAdmin" data-i18n="navPdfAdmin">📄 توزيع الجداول (PDF)</button>
+      </div>
+    </nav>
+
+    <main class="container main-section">
+
+      <section id="tabHome" class="tab-panel active">
+        <div class="card intro-banner">
+          <h2 data-i18n="homeIntroTitle">مدرسة الصداقة المصرية الأذربيجانية الرسمية للغات</h2>
+          <p data-i18n="homeIntroText">
+            نرحب بكم في لوحة المتابعة الأكاديمية بمدينة العبور. تابع درجاتك، ملاحظات المعلمين، والدروس المرئية المحدثة لحظياً.
+          </p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3 data-i18n="studentEvalHeading">📊 تقييم الطالب والملاحظات</h3>
+            <div class="eval-box">
+              <div class="eval-stat">
+                <span class="eval-label" data-i18n="gradeLabel">الدرجة / التقييم:</span>
+                <strong id="studentGradeVal" class="eval-grade">—</strong>
+              </div>
+              <div class="eval-stat">
+                <span class="eval-label" data-i18n="notesLabel">ملاحظات المعلم:</span>
+                <p id="studentNotesVal" class="eval-notes">—</p>
+              </div>
+              <small id="studentUpdatedByVal" class="muted-text"></small>
+            </div>
+
+            <hr class="sep" />
+
+            <h3 data-i18n="eduVideosHeading">🎬 الروابط والفيديوهات التعليمية</h3>
+            <ul id="videoLinksList" class="resource-list"></ul>
+          </div>
+
+          <div id="teacherStaffPanel" class="card hidden">
+            <h3 data-i18n="teacherPanelHeading">🧑‍🏫 لوحة المعلم والإدارة (رصد التقييمات والدروس)</h3>
+            <div id="evalStatusBanner" class="status-banner hidden"></div>
+
+            <div class="form-group">
+              <label for="evalStudentSelect" data-i18n="selectStudentLabel">اختر طالباً من القائمة</label>
+              <select id="evalStudentSelect">
+                <option value="">--</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="evalStudentEmail" data-i18n="orStudentEmailLabel">أو أدخل البريد الإلكتروني للطالب</label>
+              <input type="email" id="evalStudentEmail" placeholder="student@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="evalGradeInput" data-i18n="inputGradeLabel">التقدير / الدرجة</label>
+              <input type="text" id="evalGradeInput" data-i18n-placeholder="gradePlaceholder" placeholder="مثال: 98/100 - ممتاز" />
+            </div>
+
+            <div class="form-group">
+              <label for="evalNotesInput" data-i18n="inputNotesLabel">ملاحظات وتوجيهات المعلم</label>
+              <textarea id="evalNotesInput" rows="3" data-i18n-placeholder="notesPlaceholder" placeholder="اكتب ملاحظات بناءة للطالب وولي الأمر..."></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="btnSaveEvaluation" class="btn btn-primary" data-i18n="btnSaveEval">حفظ وتحديث التقييم</button>
+              <button type="button" id="btnClearEvaluation" class="btn btn-outline" data-i18n="btnClearForm">مسح الحقول</button>
+            </div>
+
+            <hr class="sep" />
+
+            <h4 data-i18n="addVideoHeading">إضافة رابط فيديو تعليمي</h4>
+            <div class="form-row-inline">
+              <input type="text" id="videoTitleInput" data-i18n-placeholder="videoTitlePlaceholder" placeholder="عنوان الدرس" />
+              <input type="url" id="videoUrlInput" placeholder="https://..." />
+              <button type="button" id="btnAddVideo" class="btn btn-secondary" data-i18n="btnPublishVideo">نشر</button>
+            </div>
+
+            <div id="staffModerationBox" class="hidden mt-3">
+              <hr class="sep" />
+              <h4 data-i18n="moderationHeading">إدارة حالة الحسابات (حظر / فك حظر)</h4>
+              <div class="form-row-inline">
+                <input type="email" id="banTargetEmail" placeholder="user@example.com" />
+                <button type="button" id="btnToggleBan" class="btn btn-danger" data-i18n="btnToggleBan">تبديل الحظر</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabClassGroups" class="tab-panel hidden">
+        <div class="card mb-3">
+          <div class="class-selector-bar">
+            <div class="form-group">
+              <label for="presetClassSelect" data-i18n="presetClassLabel">الفصول الدراسية المعتمدة</label>
+              <select id="presetClassSelect">
+                <option value="2 Prep B">2 Prep B</option>
+                <option value="2 Prep D">2 Prep D</option>
+                <option value="2 Prep A">2 Prep A</option>
+                <option value="2 Prep C">2 Prep C</option>
+                <option value="1 Prep A">1 Prep A</option>
+                <option value="1 Prep B">1 Prep B</option>
+                <option value="3 Prep A">3 Prep A</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="customClassInput" data-i18n="customClassLabel">أو اكتب اسم فصل مخصص</label>
+              <div class="form-row-inline">
+                <input type="text" id="customClassInput" placeholder="e.g. 1 Sec A" />
+                <button type="button" id="btnLoadClass" class="btn btn-primary" data-i18n="btnOpenClass">فتح الفصل</button>
+              </div>
+            </div>
+
+            <div class="active-class-pill">
+              <span data-i18n="activeClassKeyLabel">مفتاح الفصل النشط:</span>
+              <strong id="activeClassBadge">2_prep_b</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <div class="section-header-inline">
+              <h3 data-i18n="classScheduleHeading">📅 جدول الحصص</h3>
+              <button type="button" id="btnToggleScheduleImg" class="btn btn-sm btn-outline" data-i18n="btnToggleImg">إظهار / إخفاء الصورة</button>
+            </div>
+
+            <pre id="classScheduleText" class="schedule-text-box" data-i18n="noScheduleYet">لا يوجد جدول نصي منشور لهذا الفصل حالياً.</pre>
+
+            <div id="scheduleImageContainer" class="schedule-img-box">
+              <img id="classScheduleImg" src="" alt="Class Schedule" class="hidden" />
+              <p id="noScheduleImgMsg" class="muted-text" data-i18n="noScheduleImg">لا توجد صورة جدول مرفوعة.</p>
+            </div>
+
+            <div id="classScheduleEditor" class="hidden mt-3">
+              <hr class="sep" />
+              <h4 data-i18n="updateScheduleHeading">تحديث جدول الفصل (للمعلمين والإدارة)</h4>
+              <textarea id="editScheduleTextarea" rows="4" data-i18n-placeholder="editSchedulePlaceholder" placeholder="اكتب جدول الحصص النصي هنا..."></textarea>
+              <div class="form-row-inline mt-2">
+                <input type="file" id="scheduleImgInput" accept="image/*" />
+                <button type="button" id="btnSaveClassSchedule" class="btn btn-primary" data-i18n="btnSaveSchedule">حفظ الجدول</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card chat-card">
+            <h3 data-i18n="classChatHeading">💬 محادثة مجموعة الفصل</h3>
+            <div id="classChatMessages" class="chat-messages"></div>
+            <form id="classChatForm" class="chat-input-bar">
+              <input type="text" id="classChatInput" required data-i18n-placeholder="writeMessagePlaceholder" placeholder="اكتب رسالة لزملائك ومعلميك..." />
+              <button type="submit" class="btn btn-primary" data-i18n="btnSend">إرسال</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabZoomMeeting" class="tab-panel hidden">
+        <div class="card mb-3">
+          <h3 data-i18n="zoomHeading">🎥 غرف الاجتماعات الافتراضية (WebRTC)</h3>
+          <div id="zoomStatusBanner" class="status-banner hidden"></div>
+
+          <div class="zoom-controls-top">
+            <input type="text" id="zoomRoomInput" data-i18n-placeholder="zoomRoomPlaceholder" placeholder="اسم أو رمز الغرفة (مثال: math-prep2)" />
+            <button type="button" id="btnJoinZoom" class="btn btn-primary" data-i18n="btnJoinStartRoom">انضمام / بدء الغرفة</button>
+            <button type="button" id="btnInviteZoom" class="btn btn-secondary hidden" data-i18n="btnSendInvite">🔔 إرسال دعوة للفصل</button>
+            <button type="button" id="btnLeaveZoom" class="btn btn-danger hidden" data-i18n="btnLeaveRoom">مغادرة الغرفة</button>
+          </div>
+
+          <div id="zoomMediaToolbar" class="media-toolbar hidden">
+            <button type="button" id="btnToggleMic" class="btn btn-outline" data-i18n="btnMuteMic">🎤 كتم / تشغيل الميكروفون</button>
+            <button type="button" id="btnToggleCam" class="btn btn-outline" data-i18n="btnToggleCam">📷 إيقاف / تشغيل الكاميرا</button>
+            <button type="button" id="btnShareScreen" class="btn btn-outline" data-i18n="btnShareScreen">🖥️ مشاركة الشاشة</button>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-tile">
+            <video id="zoomLocalVideo" autoplay playsinline muted></video>
+            <span class="video-label" data-i18n="localVideoLabel">أنت (المحلي)</span>
+          </div>
+          <div class="video-tile">
+            <video id="zoomRemoteVideo" autoplay playsinline></video>
+            <span class="video-label" data-i18n="remoteVideoLabel">المشارك البعيد</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabPrivateChat" class="tab-panel hidden">
+        <div class="split-grid">
+          <div class="card">
+            <h3 data-i18n="privateChatSetupHeading">👤 إعداد المحادثة الخاصة (1-إلى-1)</h3>
+            <div class="form-group">
+              <label for="privateUserSelect" data-i18n="selectRecipientLabel">اختر مستخدماً</label>
+              <select id="privateUserSelect">
+                <option value="">--</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="privateTargetEmail" data-i18n="orTargetEmailLabel">أو اكتب البريد الإلكتروني للطرف الآخر</label>
+              <input type="email" id="privateTargetEmail" placeholder="teacher@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="privateCustomSenderName" data-i18n="customSenderLabel">اسم المرسل المعروض</label>
+              <input type="text" id="privateCustomSenderName" data-i18n-placeholder="customSenderPlaceholder" placeholder="اسمك في المحادثة" />
+            </div>
+            <button type="button" id="btnOpenPrivateRoom" class="btn btn-primary full-width" data-i18n="btnStartPrivateChat">بدء / فتح المحادثة</button>
+
+            <div class="mt-2 muted-text small-text">
+              <span data-i18n="roomIdLabel">معرف الغرفة المشترك:</span>
+              <code id="activePrivateRoomId">—</code>
+            </div>
+          </div>
+
+          <div class="card chat-card">
+            <h3 data-i18n="privateMessagesHeading">✉️ الرسائل الخاصة</h3>
+            <div id="privateChatMessages" class="chat-messages"></div>
+            <form id="privateChatForm" class="chat-input-bar">
+              <input type="text" id="privateChatInput" required data-i18n-placeholder="writeMessagePlaceholder" placeholder="اكتب رسالتك هنا..." />
+              <button type="submit" class="btn btn-primary" data-i18n="btnSend">إرسال</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabCalls" class="tab-panel hidden">
+        <div class="card mb-3">
+          <h3 data-i18n="callsHeading">📞 المكالمات الصوتية والمرئية المباشرة</h3>
+          <div id="callStatusBanner" class="status-banner hidden"></div>
+
+          <div class="call-setup-bar">
+            <select id="callTargetSelect">
+              <option value="">--</option>
+            </select>
+            <input type="email" id="callTargetEmail" placeholder="target@example.com" />
+            <button type="button" id="btnStartAudioCall" class="btn btn-secondary" data-i18n="btnAudioCall">📞 مكالمة صوتية</button>
+            <button type="button" id="btnStartVideoCall" class="btn btn-primary" data-i18n="btnVideoCall">🎥 مكالمة فيديو</button>
+            <button type="button" id="btnHangupCall" class="btn btn-danger hidden" data-i18n="btnHangup">إنهاء المكالمة</button>
+          </div>
+
+          <div id="incomingCallBox" class="incoming-call-box hidden">
+            <p id="incomingCallText"></p>
+            <div class="btn-row">
+              <button type="button" id="btnAnswerCall" class="btn btn-success" data-i18n="btnAnswerCall">رد على المكالمة</button>
+              <button type="button" id="btnRejectCall" class="btn btn-danger" data-i18n="btnRejectCall">رفض</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-tile">
+            <video id="callLocalVideo" autoplay playsinline muted></video>
+            <span class="video-label" data-i18n="localVideoLabel">أنت</span>
+          </div>
+          <div class="video-tile">
+            <video id="callRemoteVideo" autoplay playsinline></video>
+            <span class="video-label" data-i18n="remoteVideoLabel">الطرف الآخر</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabAds" class="tab-panel hidden">
+        <div class="card">
+          <span class="badge" data-i18n="adDisclosureBadge">إعلان / رعاية رسمية</span>
+          <h3 data-i18n="sponsorsHeading">🤝 الرعاة والمساحات الإعلانية</h3>
+          <p class="muted-text" data-i18n="adPolicyNotice">
+            تُعرض الإعلانات والرعايات في هذا القسم لدعم استمرارية الخدمات الرقمية للمدرسة. يُحظر تماماً النقر التحفيزي أو الإجباري؛ تصفحك اختياري بالكامل ويخضع لمعايير الأمان المدرسي.
+          </p>
+
+          <div id="externalAdSlot" class="external-ad-slot" aria-label="Advertisement">
+            <div class="ad-placeholder-inner">
+              <strong data-i18n="adSlotTitle">مساحة الرعاة المعتمدين (#externalAdSlot)</strong>
+              <p data-i18n="adSlotDesc">مخصصة للأنشطة التعليمية والمبادرات المجتمعية بمدينة العبور.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabPoliciesLogged" class="tab-panel hidden">
+        <div class="card">
+          <h3 data-i18n="loggedPoliciesHeading">🛡️ سياسة الخصوصية وضوابط الاستخدام</h3>
+          <p data-i18n="privacyContent"></p>
+          <hr class="sep" />
+          <h4 data-i18n="tabTerms">شروط الاستخدام والإعلانات</h4>
+          <p data-i18n="termsContent"></p>
+          <hr class="sep" />
+          <h4 data-i18n="tabContact">التواصل الرسمي</h4>
+          <p>
+            <strong data-i18n="contactLabel">البريد الرسمي:</strong>
+            <a href="mailto:elsadaka.school.obour@gmail.com">elsadaka.school.obour@gmail.com</a>
+          </p>
+          <p data-i18n="locationFull">مدينة العبور، محافظة القليوبية، مصر.</p>
+        </div>
+      </section>
+
+      <section id="tabAiAdmin" class="tab-panel hidden">
+        <div class="card">
+          <h3 data-i18n="pdfAdminHeading">📄 استخراج وتوزيع جداول الفصول من ملف PDF</h3>
+          <p class="muted-text" data-i18n="pdfAdminDesc">
+            مخصص لمسؤول الجداول المعتمد: ارفع ملف الجداول بصيغة PDF ليتم قراءته عبر PDF.js وتقسيمه تلقائياً حسب الفصول للمراجعة اليدوية والتعديل قبل النشر المباشر إلى قاعدة البيانات.
+          </p>
+
+          <div id="pdfAdminStatus" class="status-banner hidden"></div>
+
+          <div class="form-row-inline mt-2">
+            <input type="file" id="pdfScheduleFileInput" accept="application/pdf" />
+            <button type="button" id="btnParsePdf" class="btn btn-primary" data-i18n="btnParsePdf">تحليل واستخراج الفصول</button>
+            <button type="button" id="btnPublishAllPdf" class="btn btn-success hidden" data-i18n="btnPublishAllSchedules">نشر جميع الجداول المعتمدة</button>
+          </div>
+
+          <div id="pdfExtractedContainer" class="pdf-extracted-grid mt-3"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn hidden" aria-label="Scroll to top">↑</button>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
